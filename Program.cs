@@ -93,28 +93,35 @@
 // Console.WriteLine((message.ToLower() == update_message.ToLower()) ? "слово палиндром" : "слово не палиндром");
 
 //Итоговая задача. «Проверка email»
-Console.WriteLine("");
+Console.Write("Введите email: ");
 string email = Console.ReadLine();
-bool YES_or_NO = true;
 int count_sobaki = 0;
 int count_space = 0;
-for (int i = 0; i < email.Length; i++)
-{
-    if (email[i] == '@')
-    {
+
+for (int i = 0; i < email.Length; i++) {
+    if (email[i] == '@') {
         count_sobaki++;
     }
-    if (email[i] == ' ')
-    {
+    if (email[i] == ' ') {
         count_space++;
     }
 }
-if (email.Length > 5 && count_sobaki == 1 && !email.StartsWith('@') && !email.EndsWith('@') && count_space == 0 && email.ToLower().EndsWith(".ru") && email.ToLower().EndsWith(".com"))
-{
+if (email.Length < 5) {
+    Console.WriteLine("Адрес некорректен: длина меньше 5 символов");
+}
+else if (count_sobaki != 1) {
+    Console.WriteLine("Адрес некорректен: символ @ должен быть ровно один");
+}
+else if (email.StartsWith("@") || email.EndsWith("@")) {
+    Console.WriteLine("Адрес некорректен: не может начинаться или заканчиваться на @");
+}
+else if (count_space > 0) {
+    Console.WriteLine("Адрес некорректен: содержит пробелы");
+}
+else if (!email.ToLower().EndsWith(".ru") && !email.ToLower().EndsWith(".com")) {
+    Console.WriteLine("Адрес некорректен: должен заканчиваться на .ru или .com");
+}
+else {
     Console.WriteLine("Адрес корректен");
     Console.WriteLine(email.ToLower());
-}
-else
-{
-    Console.WriteLine("Адрес некорректен");
 }
